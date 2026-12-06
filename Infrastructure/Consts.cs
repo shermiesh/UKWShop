@@ -1,4 +1,4 @@
-﻿namespace UKWShop.Models.Infrastructure
+﻿namespace UKWShop.Infrastructure
 {
     internal class Consts
     {

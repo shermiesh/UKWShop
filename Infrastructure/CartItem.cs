@@ -1,4 +1,6 @@
-﻿namespace UKWShop.Models.Infrastructure
+﻿using UKWShop.Models;
+
+namespace UKWShop.Infrastructure
 {
     public class CartItem
     {

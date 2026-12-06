@@ -1,6 +1,6 @@
 ﻿using System.Text.Json;
 
-namespace UKWShop.Models.Infrastructure
+namespace UKWShop.Infrastructure
 {
     public static class SessionHelper
     {

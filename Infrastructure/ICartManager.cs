@@ -1,6 +1,6 @@
 ﻿using UKWShop.DAL;
 
-namespace UKWShop.Models.Infrastructure
+namespace UKWShop.Infrastructure
 {
     public interface ICartManager
     {
