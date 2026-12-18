@@ -10,7 +10,7 @@ namespace UKWShop.Infrastructure
 
             var thisFilm = cart.Find(f => f.Film.Id == filmId);
 
-            if (thisFilm == null)
+            if (thisFilm != null)
             {
                 thisFilm.Quantity++;
                 thisFilm.Value = thisFilm.Quantity * thisFilm.Film.Price;

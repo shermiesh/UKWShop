@@ -11,10 +11,10 @@ namespace UKWShop.Infrastructure
 
         public static T GetCart<T>(this ISession session, string key)
         {
-            var json = session.GetString(key);
-            var value = JsonSerializer.Deserialize<T>(json);
+            var value = session.GetString(key);
 
-            return value == null ? default(T) : value;
+            return value == null ? default(T) :
+                JsonSerializer.Deserialize<T>(value);
         }
     }
 }
