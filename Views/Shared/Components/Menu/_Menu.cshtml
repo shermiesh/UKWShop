@@ -1,11 +1,12 @@
-﻿@model IEnumerable<Category>
+﻿﻿@model IEnumerable<Category>
+
 
 <!-- Nagłówek -->
 <nav class="navbar navbar-dark bg-dark">
     <div class="container">
         <a class="navbar-brand" href="#">MyShop</a>
 
-        <div style="cursor:pointer" class="text-white" onclick="location.href='@Url.Action("Index","Cart")'">
+        <div style="cursor:pointer;" class="text-white" onclick="location.href='@Url.Action("Index","Cart")'">
             🛒 Koszyk (@ViewBag.CartQuantity)
         </div>
     </div>
@@ -20,7 +21,7 @@
                     Wszystkie
                 </a>
             </li>
-                
+
 
             @foreach (var category in Model)
             {
@@ -34,5 +35,3 @@
         </ul>
     </div>
 </nav>
-
-</IEnumerableCategory>

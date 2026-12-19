@@ -7,15 +7,17 @@ namespace UKWShop.ViewComponents
     public class MenuViewComponent : ViewComponent
     {
         FilmsContext db;
+        CartManager cartManager;
+
         public MenuViewComponent(FilmsContext db)
         {
             this.db = db;
+            cartManager = new();
         }
 
         public async Task<IViewComponentResult> InvokeAsync()
         {
             var categories = db.Categories.ToList();
-            CartManager cartManager = new CartManager();
 
             ViewBag.CartQuantity = cartManager.GetCartQuantity(HttpContext.Session);
 

@@ -1,4 +1,5 @@
-﻿<!DOCTYPE html>
+﻿﻿
+<!DOCTYPE html>
 <html lang="pl">
 <head>
     <meta charset="UTF-8">
@@ -58,20 +59,18 @@
             color: #198754;
         }
 
-        @RenderSection("Styles", false)
 
+    @RenderSection("Styles", false)
     </style>
+
 </head>
 
 <body>
-    
-    <!-- wywołujemy komponent widoku MenuViewComponent, który renderuje listę kategorii -->
-    @(await Component.InvokeAsync("Menu"));
-
+    @(await Component.InvokeAsync("Menu"))
+  
     <!-- Lista produktów -->
     <main class="container py-5">
         @RenderBody()
-       
     </main>
 
     <!-- Stopka -->
@@ -79,11 +78,7 @@
         <p class="mb-0">&copy; 2026 MyShop – Wszystkie prawa zastrzeżone</p>
     </footer>
 
-    <!-- Miejsce na skrypty specyficzne dla danej strony -->
-    <!--Najpierw musi sie zaladowac strona, 
-    a potem dopiero skrypty, dlatego umieszczamy je na końcu strony-->
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    @RenderSection("Scripts", false)
 
+    @RenderSection("Scripts", false)
 </body>
 </html>
