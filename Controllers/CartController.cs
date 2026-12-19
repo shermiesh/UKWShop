@@ -34,10 +34,13 @@ namespace UKWShop.Controllers
 
         public IActionResult RemoveFromCart(int id)
         {
+            var (quantity, value) = cartManager.RemoveFromCart(HttpContext.Session, id);
+
             var model = new RemoveItemViewModel()
             {
                 itemId = id,
-                itemQuantity = cartManager.RemoveFromCart(HttpContext.Session, id),
+                itemQuantity = quantity,
+                itemValue = value,
                 cartValue = cartManager.GetCartValue(HttpContext.Session)
 
             };

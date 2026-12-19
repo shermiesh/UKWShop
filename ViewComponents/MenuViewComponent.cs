@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using UKWShop.DAL;
+using UKWShop.Infrastructure;
 
 namespace UKWShop.ViewComponents
 {
@@ -14,6 +15,10 @@ namespace UKWShop.ViewComponents
         public async Task<IViewComponentResult> InvokeAsync()
         {
             var categories = db.Categories.ToList();
+            CartManager cartManager = new CartManager();
+
+            ViewBag.CartQuantity = cartManager.GetCartQuantity(HttpContext.Session);
+
             return await Task.FromResult(View("_Menu", categories));
         }
     }

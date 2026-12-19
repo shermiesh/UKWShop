@@ -10,7 +10,7 @@ namespace UKWShop.Infrastructure
         
         public void AddToCart(ISession session, int filmId, FilmsContext db);
 
-        public int RemoveFromCart(ISession session, int filmId);
+        public (int,decimal) RemoveFromCart(ISession session, int filmId);
 
         public int GetCartQuantity(ISession session);
 

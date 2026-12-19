@@ -64,34 +64,9 @@
 </head>
 
 <body>
-
-    <!-- Nagłówek -->
-    <nav class="navbar navbar-dark bg-dark">
-        <div class="container">
-            <a class="navbar-brand" href="#">MyShop</a>
-
-            <div class="text-white">
-                🛒 Koszyk (<span id="cart-count">0</span>)
-            </div>
-        </div>
-    </nav>
-
-    <!-- Kategorie produktów -->
-    <nav class="category-nav">
-        <div class="container">
-            <ul class="nav justify-content-center py-2">
-                <li class="nav-item">
-                    <a class="nav-link active" href="#" data-category="all">
-                        Wszystkie
-                    </a>
-                </li>
-                
-                <!-- wywołujemy komponent widoku MenuViewComponent, który renderuje listę kategorii -->
-                @(await Component.InvokeAsync("Menu"));
-
-            </ul>
-        </div>
-    </nav>
+    
+    <!-- wywołujemy komponent widoku MenuViewComponent, który renderuje listę kategorii -->
+    @(await Component.InvokeAsync("Menu"));
 
     <!-- Lista produktów -->
     <main class="container py-5">
@@ -103,6 +78,12 @@
     <footer class="bg-dark text-white text-center py-3">
         <p class="mb-0">&copy; 2026 MyShop – Wszystkie prawa zastrzeżone</p>
     </footer>
+
+    <!-- Miejsce na skrypty specyficzne dla danej strony -->
+    <!--Najpierw musi sie zaladowac strona, 
+    a potem dopiero skrypty, dlatego umieszczamy je na końcu strony-->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    @RenderSection("Scripts", false)
 
 </body>
 </html>

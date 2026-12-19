@@ -60,7 +60,7 @@ namespace UKWShop.Infrastructure
             return cart.Sum(i => i.Value);
         }
 
-        public int RemoveFromCart(ISession session, int filmId)
+        public (int,decimal) RemoveFromCart(ISession session, int filmId)
         {
             var cart = GetCartItems(session);
 
@@ -68,7 +68,7 @@ namespace UKWShop.Infrastructure
 
             int quantity = 0;
 
-            if (thisFilm == null) return quantity;
+            if (thisFilm == null) return (quantity, 0);
 
             if (thisFilm.Quantity > 1)
             {
@@ -84,7 +84,7 @@ namespace UKWShop.Infrastructure
             
             SessionHelper.SetCart(session, Consts.CartSessionKey, cart);
 
-            return quantity;
+            return (quantity,thisFilm.Value);
         }
     }
 }
