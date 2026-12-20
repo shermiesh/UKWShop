@@ -7,11 +7,13 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
-builder.Services.AddDbContext<FilmsContext>(options => 
-options.UseSqlServer(builder.Configuration.GetConnectionString("LocalDB")));
+builder.Services.AddDbContext<FilmsContext>(options =>
+    options.UseSqlServer(
+        builder.Configuration.GetConnectionString("LocalDB")));
 
 builder.Services.AddDbContext<IdentityContext>(options =>
-options.UseSqlServer(builder.Configuration.GetConnectionString("LocalDBUsers")));
+    options.UseSqlServer(
+        builder.Configuration.GetConnectionString("LocalDBUsers")));
 
 builder.Services.AddIdentity<AppUser, AppRole>(options =>
 {
@@ -45,8 +47,8 @@ if (!app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseRouting();
 
-app.UseAuthorization();
 app.UseAuthentication();
+app.UseAuthorization();
 
 app.MapStaticAssets();
 app.UseSession();
