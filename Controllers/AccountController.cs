@@ -40,7 +40,8 @@ namespace UKWShop.Controllers
 
         public async Task<IActionResult> Login()
         {
-            var result = await signInManager.PasswordSignInAsync("TestUser", "Testtest123", false, false);
+            var result = await signInManager.PasswordSignInAsync(
+                "TestUser", "Testtest123!", false, false);
 
             if (result.Succeeded)
             {
