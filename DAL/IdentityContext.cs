@@ -2,7 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using UKWShop.Models.Users;
 
-namespace MgrUKWShop2.DAL
+namespace UKWShop.DAL
 {
     public class IdentityContext : IdentityDbContext<AppUser, AppRole, int>
     {
